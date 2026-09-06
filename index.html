@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="HanTechPulse - የኤሌክትሮኒክስ ትምህርት፣ የመለኪያ መሣሪያዎች፣ የሃርድዌር ላብራቶሪ እና የኤሌክትሮኒክስ ስሌቶች ማሽን። Advanced Electronics Lab & Educational Tools.">
+    <meta name="keywords" content="HanTechPulse, electronics lab, electronics amharic, resistor color code, diode, AC/DC, የኤሌክትሮኒክስ ትምህርት, ሪዚስተር">
+    <title>HanTechPulse - Advanced Electronics Lab & Tools</title>
+    
+    <style>
+        :root {
+            --bg-body: #120808;
+            --bg-card: #1c1010;
+            --text-main: #f8fafc;
+            --text-muted: #b49b9b;
+            --accent-primary: #dc2626; /* ቀይ ቀለም */
+            --accent-gradient: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); /* ቀይ እና ቡናማ ድብልቅ */
+            --border-color: #3b1f1f;
+            --shadow: 0 10px 25px -5px rgba(220, 38, 38, 0.15), 0 8px 10px -6px rgba(220, 38, 38, 0.1);
+        }
+
+        [data-theme="light"] {
+            --bg-body: #fcf8f8;
+            --bg-card: #ffffff;
+            --text-main: #2b1111;
+            --text-muted: #785858;
+            --accent-primary: #b91c1c; /* ቀይ / ቡናማ ድምቀት */
+            --border-color: #fecaca;
+            --shadow: 0 10px 25px -5px rgba(185, 28, 28, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; transition: background 0.3s, color 0.3s; }
+        
+        body { 
+            background-color: var(--bg-body); 
+            color: var(--text-main); 
+            line-height: 1.8; 
+            padding: 30px 15px; 
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1050px; margin: 0 auto; }
+        
+        /* Top Controls Bar */
+        .top-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
+        .switcher { display: flex; justify-content: center; gap: 10px; }
+        .switcher button, .theme-toggle, .search-box input { background: var(--bg-card); color: var(--accent-primary); border: 2px solid var(--accent-primary); padding: 10px 20px; cursor: pointer; border-radius: 50px; font-weight: 700; font-size: 0.95rem; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15); }
+        .switcher button:hover, .theme-toggle:hover { background: var(--accent-primary); color: #fff; transform: translateY(-2px); }
+        
+        .search-box { flex-grow: 1; max-width: 350px; }
+        .search-box input { width: 100%; border-radius: 50px; padding: 10px 20px; border: 2px solid var(--border-color); color: var(--text-main); background: var(--bg-card); outline: none; }
+        .search-box input:focus { border-color: var(--accent-primary); }
+
+        .lang-en { display: none; }
+        
+        /* Header & Logo Styling */
+        header { 
+            text-align: center; 
+            padding: 45px 25px; 
+            background: var(--bg-card); 
+            border: 1px solid var(--border-color);
+            border-radius: 20px; 
+            margin-bottom: 35px; 
+            box-shadow: var(--shadow);
+        }
+        .logo-container {
+            margin-bottom: 20px;
+        }
+        .logo-container img {
+            max-width: 220px;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 { color: var(--accent-primary); font-size: 2.5rem; margin-bottom: 8px; font-weight: 800; letter-spacing: -0.5px; }
+        p.subtitle { color: var(--text-muted); font-size: 1.15rem; max-width: 800px; margin: 0 auto; font-weight: 500; }
+        
+        /* Cards */
+        .card { 
+            background-color: var(--bg-card); 
+            border-radius: 20px; 
+            padding: 45px; 
+            margin-bottom: 35px; 
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+        .card h2 { color: var(--accent-primary); margin-bottom: 22px; font-size: 1.8rem; border-bottom: 2px solid var(--border-color); padding-bottom: 15px; font-weight: 700; }
+        .card h3 { color: var(--text-main); margin: 28px 0 14px 0; font-size: 1.35rem; font-weight: 600; }
+        p { color: var(--text-muted); margin-bottom: 20px; text-align: justify; font-size: 1.05rem; }
+        ul { margin-left: 22px; margin-bottom: 22px; color: var(--text-muted); }
+        li { margin-bottom: 14px; font-size: 1.05rem; }
+
+        /* Interactive Visual Components */
+        .interactive-graphic { background: var(--bg-body); border: 2px dashed var(--accent-primary); border-radius: 16px; padding: 25px; text-align: center; margin: 25px 0; }
+        .interactive-graphic svg { max-width: 100%; height: auto; }
+        .interactive-btn { background: var(--accent-gradient); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-top: 10px; }
+        .interactive-btn:hover { opacity: 0.9; }
+
+        /* Notice Banner */
+        .ads-notice { background: var(--accent-gradient); padding: 20px 28px; border-radius: 16px; text-align: center; font-weight: 600; margin-bottom: 35px; color: white; box-shadow: 0 10px 20px rgba(220, 38, 38, 0.2); font-size: 1.1rem; }
+
+        /* Calculators */
+        .calc-box { display: flex; flex-direction: column; gap: 20px; margin-top: 25px; background: var(--bg-body); padding: 30px; border-radius: 16px; border: 1px solid var(--border-color); }
+        .calc-group { display: flex; flex-direction: column; gap: 8px; }
+        .calc-group label { color: var(--text-main); font-weight: 600; font-size: 1.05rem; }
+        .calc-group select, .calc-group input { padding: 14px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-main); font-size: 1.05rem; width: 100%; }
+        .calc-group select:focus, .calc-group input:focus { border-color: var(--accent-primary); outline: none; }
+        
+        .result-box { margin-top: 15px; padding: 22px; background: var(--bg-card); border-radius: 12px; text-align: center; border: 2px dashed var(--accent-primary); }
+        .result-box span { color: var(--accent-primary); font-size: 1.8rem; font-weight: 800; display: inline-block; margin-top: 5px; }
+        
+        .calc-btn { background: var(--accent-gradient); border: none; padding: 16px 24px; color: white; font-weight: 700; border-radius: 12px; cursor: pointer; margin-top: 10px; width: 100%; font-size: 1.1rem; }
+
+        /* Contact Section */
+        .contact-box { text-align: center; margin-top: 35px; }
+        .contact-box a { color: var(--accent-primary); text-decoration: none; font-weight: 700; }
+        .contact-box a:hover { text-decoration: underline; }
+
+        footer { text-align: center; margin-top: 45px; color: var(--text-muted); font-size: 0.95rem; border-top: 1px solid var(--border-color); padding-top: 25px; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .card { padding: 24px; }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+<div class="container">
+
+    <!-- Top Controls Bar -->
+    <div class="top-controls">
+        <div class="switcher">
+            <button onclick="setLang('am')">አማርኛ</button>
+            <button onclick="setLang('en')">English</button>
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search topics (e.g. Diode, AC/DC)..." onkeyup="searchTopics()">
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">🌓 Theme</button>
+    </div>
+
+    <!-- Header with Logo Integration -->
+    <header>
+        <div class="logo-container">
+            <img src="Generated Image August 22, 2026 - 5_35PM_3.png" alt="HanTechPulse Logo">
+        </div>
+        <div class="lang-am">
+            <h1>HanTechPulse</h1>
+            <p class="subtitle">የኤሌክትሮኒክስ ትምህርት፥ የመለኪያ መሣሪያዎች እና የሃርድዌር ላብራቶሪ</p>
+        </div>
+        <div class="lang-en">
+            <h1>HanTechPulse</h1>
+            <p class="subtitle">Advanced Electronics Education, Interactive Tools & Hardware Lab</p>
+        </div>
+    </header>
+
+    <!-- Notice -->
+    <div class="ads-notice">
+        <div class="lang-am">📢 ይህ ድር-ገጽ ለቴክኖሎጂ ትብብር እና መረጃዎች ክፍት ነው::</div>
+        <div class="lang-en">📢 This website is open for technical collaborations and updates.</div>
+    </div>
+
+    <!-- Resistor Card -->
+    <div class="card search-item" data-keywords="resistor ሪዚስተር color code">
+        <div class="lang-am">
+            <h2>🧱 የሪዚስተር ክለር ኮድ ካልኩሌተር (4-Band)</h2>
+            <p>ሪዚስተር በኤሌክትሪካል እና ኤሌክትሮኒክስ ኢንጂነሪንግ ውስጥ ካሉ መሰረታዊ የኤሌክትሮኒክ አካላት አንዱ ነው። ዋና ተግባሩ በሰርኪዩት ውስጥ ያለውን የኤሌክትሪክ ፍሰት (Current) መቆጣጠር እና መገደብ ነው።</p>
+        </div>
+        <div class="lang-en">
+            <h2>🧱 Resistor Theory, Principles & Color Code Calculator</h2>
+            <p>A resistor is one of the most fundamental passive electronic components used in electrical and electronic engineering. Its core purpose is to restrict, control, and regulate the flow of electrical current.</p>
+        </div>
+
+        <div class="calc-box">
+            <div class="calc-group">
+                <label>1st Band (1ኛ ቀለም):</label>
+                <select id="band1" onchange="calculateResistor()">
+                    <option value="1">Brown (1)</option><option value="2">Red (2)</option><option value="3">Orange (3)</option><option value="4">Yellow (4)</option><option value="5">Green (5)</option><option value="6">Blue (6)</option><option value="7">Violet (7)</option><option value="8">Gray (8)</option><option value="9">White (9)</option>
+                </select>
+            </div>
+            <div class="calc-group">
+                <label>2nd Band (2ኛ ቀለም):</label>
+                <select id="band2" onchange="calculateResistor()">
+                    <option value="0">Black (0)</option><option value="1">Brown (1)</option><option value="2">Red (2)</option><option value="3">Orange (3)</option><option value="4">Yellow (4)</option><option value="5">Green (5)</option><option value="6">Blue (6)</option><option value="7">Violet (7)</option><option value="8">Gray (8)</option><option value="9">White (9)</option>
+                </select>
+            </div>
+            <div class="calc-group">
+                <label>Multiplier (ማባዣ):</label>
+                <select id="band3" onchange="calculateResistor()">
+                    <option value="1">Black (x1 Ω)</option><option value="10">Brown (x10 Ω)</option><option value="100">Red (x100 Ω)</option><option value="1000">Orange (x1 kΩ)</option><option value="10000">Yellow (x10 kΩ)</option><option value="100000">Green (x100 kΩ)</option><option value="1000000">Blue (x1 MΩ)</option><option value="0.1">Gold (x0.1 Ω)</option><option value="0.01">Silver (x0.01 Ω)</option>
+                </select>
+            </div>
+            <div class="calc-group">
+                <label>Tolerance (የጥራት ልዩነት):</label>
+                <select id="band4" onchange="calculateResistor()">
+                    <option value="±5%">Gold (±5%)</option><option value="±10%">Silver (±10%)</option><option value="±1%">Brown (±1%)</option><option value="±2%">Red (±2%)</option>
+                </select>
+            </div>
+            <div class="result-box">
+                <p class="lang-am">የተሰላው የሪዚስታንስ ዋጋ፦ <span id="resValue">100 Ω ±5%</span></p>
+                <p class="lang-en">Calculated Resistance Value: <span id="resValueEn">100 Ω ±5%</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ohm's Law Calculator -->
+    <div class="card search-item" data-keywords="ohm law voltage current ቮልቴጅ ኦም">
+        <div class="lang-am">
+            <h2>⚡ የኦም ህግ ካልኩሌተር (Ohm's Law)</h2>
+            <p>የቮልቴጅ (Volts) እና የከረንት (Amps) መጠን በመክተት የሰርኪዩቱን ሪዚስታንስ በራስ-ሰር ያሰሉ፦</p>
+        </div>
+        <div class="lang-en">
+            <h2>⚡ Ohm's Law Calculator</h2>
+            <p>Calculate circuit resistance instantly by entering Voltage and Current values based on the formula R = V / I:</p>
+        </div>
+        <div class="calc-box">
+            <div class="calc-group">
+                <label class="lang-am">ቮልቴጅ (Volts - V):</label><label class="lang-en">Voltage (Volts - V):</label>
+                <input type="number" id="volts" placeholder="ለምሳሌ፦ 12">
+            </div>
+            <div class="calc-group">
+                <label class="lang-am">ከረንት (Amps - I):</label><label class="lang-en">Current (Amps - I):</label>
+                <input type="number" id="amps" placeholder="ለምሳሌ፦ 0.5">
+            </div>
+            <button class="calc-btn" onclick="calculateOhm()">
+                <span class="lang-am">አስላ (Calculate)</span><span class="lang-en">Calculate Resistance</span>
+            </button>
+            <div class="result-box">
+                <p class="lang-am">የተሰላው የኦህም መጠን ውጤት፦ <span id="ohmResult">0 Ω</span></p>
+                <p class="lang-en">Calculated Resistance Result: <span id="ohmResultEn">0 Ω</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. AC and DC -->
+    <div class="card search-item" data-keywords="ac dc current ጅረት">
+        <div class="lang-am">
+            <h2>1. የኤሲ እና ዲሲ ጅረቶች (AC and DC)</h2>
+            <p>በኤሌክትሪካል እና ኤሌክትሮኒክስ ኢንጂነሪንግ ዓለም ውስጥ የኤሌክትሪክ ኃይል ዝውውር በሁለት ዋና ዋና ቅርጾች ይከፈላል፤ ቀጥተኛ ጅረት (Direct Current - DC) እና ተለዋዋጭ ጅረት (Alternating Current - AC)።</p>
+            <h3>ቀጥተኛ ጅረት (Direct Current - DC)</h3>
+            <p>በዲሲ ወረዳዎች ውስጥ ኤሌክትሮኖች በአንድ አቅጣጫ ብቻ ይፈስሳሉ። የባትሪዎች፣ የሶላር ፓነሎች እና የተስተካከሉ የኃይል አቅርቦቶች (Adapters) ምንጭ ይህ ነው።</p>
+            <h3>ተለዋዋጭ ጅረት (Alternating Current - AC)</h3>
+            <p>በአክ ወረዳዎች ውስጥ የኤሌክትሮኖች ፍሰት አቅጣጫ በሰከንድ ውስጥ በብዙ ሺህ ጊዜያት ይቀያየራል። የቤት ውስጥ ኤሌክትሪክ ማከፋፈያዎች በዚህ ይሰራሉ።</p>
+        </div>
+        <div class="lang-en">
+            <h2>1. Comprehensive Analysis of AC & DC Power</h2>
+            <p>Electrical power distribution in electrical engineering fundamentally operates in two modes: Direct Current (DC) and Alternating Current (AC).</p>
+            <h3>Direct Current (DC) Fundamentals</h3>
+            <p>In DC circuits, charge flows in a single direction continuously, characteristic of chemical batteries, photovoltaic solar cells, and rectified power supplies.</p>
+            <h3>Alternating Current (AC) Principles</h3>
+            <p>In AC systems, the flow of electric charge periodically reverses direction. This is the standard mechanism for high-voltage power transmission grids worldwide.</p>
+        </div>
+        <div class="interactive-graphic">
+            <p style="text-align:center; font-weight:bold; margin-bottom:10px;">Live Waveform Simulator / የሲግናል ሞገድ ማሳያ</p>
+            <svg viewBox="0 0 400 120" width="100%">
+                <path d="M 10 60 Q 50 10 100 60 T 190 60 T 280 60 T 370 60" fill="none" stroke="var(--accent-primary)" stroke-width="3" id="wavePath"/>
+                <line x1="10" y1="60" x2="390" y2="60" stroke="var(--border-color)" stroke-dasharray="5,5"/>
+            </svg>
+            <button class="interactive-btn" onclick="toggleWaveform()">Switch AC / DC Wave</button>
+        </div>
+    </div>
+
+    <!-- 2. Diode and Semiconductor Theory -->
+    <div class="card search-item" data-keywords="diode semiconductor ዳዮድ ሴሚኮንዳክተር">
+        <div class="lang-am">
+            <h2>2. የዳዮድ እና ሴሚኮንዳክተር ቲዎሪ (Diode & Semiconductors)</h2>
+            <p>ዳዮድ የኤሌክትሪክ ጅረት በአንድ አቅጣጫ ብቻ እንዲያልፍ የሚያደርግ (One-way valve) ሴሚኮንዳክተር መሣሪያ ነው። ከሲሊኮን ወይም ከጀርማኒየም የተሰራ ሲሆን ሁለት ቴርሚናሎች (Anode እና Cathode) አሉት።</p>
+            <ul>
+                <li><strong>Forward Bias:</strong> ጅረት በነፃነት እንዲያልፍ ይፈቅዳል።</li>
+                <li><strong>Reverse Bias:</strong> የኤሌክትሪክ ፍሰትን ሙሉ በሙሉ ያግዳል (እስከ Breakdown ቮልቴጅ ድረስ)።</li>
+            </ul>
+        </div>
+        <div class="lang-en">
+            <h2>2. Diode & Semiconductor Physics</h2>
+            <p>A diode is a specialized two-terminal semiconductor electronic component that conducts current primarily in one direction, acting as a dynamic one-way valve for electrical circuits.</p>
+            <ul>
+                <li><strong>Forward Bias:</strong> Permits low-resistance current conduction when the anode voltage exceeds the cathode.</li>
+                <li><strong>Reverse Bias:</strong> Blocks electrical flow efficiently up to the specific reverse breakdown threshold.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. Measuring Instruments (Multimeter) -->
+    <div class="card search-item" data-keywords="multimeter multimeter multimeter መለኪያ multimeter">
+        <div class="lang-am">
+            <h2>3. መልቲሜትር አጠቃቀም (Digital Multimeter Mastery)</h2>
+            <p>መልቲሜትር (DMM) የኤሌክትሪክ ቮልቴጅን፣ ከረንትን (Current) እና ሪዚስታንስን ለመለካት የሚያገለግል ሁሉን አቀፍ መሣሪያ ነው። የኤሌክትሮኒክስ ባለሙያ ቀኝ እጅ ነው።</p>
+            <ul>
+                <li><strong>Voltage Measurement:</strong> ወረዳው ሃይል ላይ ሳለ በትይዩ (Parallel) ይለካል።</li>
+                <li><strong>Current Measurement:</strong> በወረዳው ውስጥ የሚያልፈውን ጅረት ለመለካት በቅደም ተከተል (Series) መገናኘት አለበት።</li>
+                <li><strong>Resistance / Continuity:</strong> ወረዳው ከኃይል (Power) ጋር ሳይገናኝ የክፍሎቹን መስተጋብር ወይም ጥራት ይፈትሻል።</li>
+            </ul>
+        </div>
+        <div class="lang-en">
+            <h2>3. Digital Multimeter Engineering Mastery</h2>
+            <p>A digital multimeter (DMM) is an indispensable diagnostic instrument combining multiple measurement functions in one unit—primarily voltage, current, and resistance.</p>
+            <ul>
+                <li><strong>Voltage Measurement:</strong> Connected in parallel across components while the circuit is energized.</li>
+                <li><strong>Current Measurement:</strong> Connected in series within the current path to measure real-time electron flow.</li>
+                <li><strong>Continuity & Resistance:</strong> Tested strictly on unpowered circuits to verify pathway integrity or component ohms.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="card search-item" data-keywords="contact አግኙን telegram instagram">
+        <div class="lang-am">
+            <h2>📞 አግኙን (Contact Us)</h2>
+            <p>ለጥያቄዎች ወይም ለትብብር በሚከተሉት አድራሻዎች ያግኙን:</p>
+            <p>ኢሜል: <a href="mailto:bereket@hantechpulse.com">bereket@hantechpulse.com</a></p>
+            <p><a href="https://t.me/yourusername" target="_blank">Telegram</a> | <a href="https://instagram.com/getubereket36" target="_blank">Instagram</a></p>
+        </div>
+        <div class="lang-en">
+            <h2>📞 Contact & Business Collaborations</h2>
+            <p>For inquiries or technical collaborations, reach out via:</p>
+            <p>Email: <a href="mailto:bereket@hantechpulse.com">bereket@hantechpulse.com</a></p>
+            <p><a href="https://t.me/yourusername" target="_blank">Telegram</a> | <a href="https://instagram.com/getubereket36" target="_blank">Instagram</a></p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 HanTechPulse | Developed by Bereket</p>
+    </footer>
+
+</div>
+
+<script>
+    function setLang(lang) {
+        if(lang === 'en') {
+            document.querySelectorAll('.lang-am').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = 'block');
+        } else {
+            document.querySelectorAll('.lang-en').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.lang-am').forEach(el => el.style.display = 'block');
+        }
+    }
+
+    function toggleTheme() {
+        const body = document.body;
+        const currentTheme = body.getAttribute('data-theme');
+        body.setAttribute('data-theme', currentTheme === 'dark' ? 'light' : 'dark');
+    }
+
+    function searchTopics() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let items = document.querySelectorAll('.search-item');
+        items.forEach(item => {
+            let keywords = item.getAttribute('data-keywords').toLowerCase();
+            let text = item.innerText.toLowerCase();
+            if(keywords.includes(input) || text.includes(input)) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = input === '' ? 'block' : 'none';
+            }
+        });
+    }
+
+    function toggleWaveform() {
+        let path = document.getElementById('wavePath');
+        let currentD = path.getAttribute('d');
+        if(currentD.includes('Q')) {
+            path.setAttribute('d', 'M 10 60 L 390 60');
+        } else {
+            path.setAttribute('d', 'M 10 60 Q 50 10 100 60 T 190 60 T 280 60 T 370 60');
+        }
+    }
+
+    function calculateResistor() {
+        let b1 = document.getElementById("band1").value;
+        let b2 = document.getElementById("band2").value;
+        let mult = parseFloat(document.getElementById("band3").value);
+        let tol = document.getElementById("band4").value;
+        let totalVal = parseInt(b1 + b2) * mult;
+        let formattedVal = totalVal >= 1000000 ? (totalVal / 1000000) + " MΩ" : (totalVal >= 1000 ? (totalVal / 1000) + " kΩ" : totalVal + " Ω");
+        let resultString = formattedVal + " " + tol;
+        document.getElementById("resValue").innerText = resultString;
+        document.getElementById("resValueEn").innerText = resultString;
+    }
+
+    function calculateOhm() {
+        let v = parseFloat(document.getElementById("volts").value);
+        let i = parseFloat(document.getElementById("amps").value);
+        let resElem = document.getElementById("ohmResult");
+        let resElemEn = document.getElementById("ohmResultEn");
+        if(!v || !i || i === 0) {
+            resElem.innerText = "እባክዎ ትክክለኛ ቁጥር ያስገቡ";
+            resElemEn.innerText = "Please enter valid numbers";
+            return;
+        }
+        let r = v / i;
+        let finalR = r >= 1000 ? (r / 1000).toFixed(2) + " kΩ" : r.toFixed(2) + " Ω";
+        resElem.innerText = finalR;
+        resElemEn.innerText = finalR;
+    }
+</script>
+</html>
